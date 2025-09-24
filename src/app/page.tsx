@@ -1,103 +1,305 @@
+"use client";
 import Image from "next/image";
+import {Window} from "./components/Window";
+import {JSX, useEffect, useState} from "react";
+import {AboutWindow} from "./components/AboutWindow";
+import {SkillsWindow} from "./components/SkillsWindow";
+import {ProjectsWindow} from "./components/ProjectsWindow";
+import {ContactWindow} from "./components/ContactWindow";
+import {Taskbar} from "./components/Taskbar";
+import {DesktopIcon} from "./components/DesktopIcon";
+
+export interface OpenWindow {
+  id: string;
+  type: string;
+  title: string;
+  component: React.ReactNode;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  isMinimized?: boolean;
+  icon?: JSX.Element;
+}
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [windows, setWindows] = useState<OpenWindow[]>([]);
+  const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
+  const [time, setTime] = useState(new Date());
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const openWindow = (type: string) => {
+    const existingWindow = windows.find(w => w.type === type);
+    if (existingWindow) {
+      // If a window of this type already exists, restore it and bring it to focus
+      setWindows(prev =>
+        prev.map(w =>
+          w.id === existingWindow.id ? {...w, isMinimized: false} : w
+        )
+      );
+      setActiveWindowId(existingWindow.id);
+      return;
+    }
+
+    const windowConfigs = {
+      about: {
+        title: "About Me",
+        component: <AboutWindow />,
+        width: 500,
+        height: 400,
+        x: 150,
+        y: 100,
+        icon: (
+          <Image
+            src="/win95/user_program.ico"
+            alt="About Me"
+            width={16}
+            height={16}
+          />
+        ),
+      },
+      work: {
+        title: "Skills & Technologies",
+        component: <SkillsWindow />,
+        width: 600,
+        height: 450,
+        x: 200,
+        y: 80,
+      },
+      projects: {
+        title: "Featured Projects",
+        component: <ProjectsWindow />,
+        width: 700,
+        height: 500,
+        x: 100,
+        y: 60,
+        icon: (
+          <Image
+            src="/win95/program_folder.ico"
+            alt="Projects"
+            width={16}
+            height={16}
+          />
+        ),
+      },
+      contact: {
+        title: "Contact Information",
+        component: <ContactWindow />,
+        width: 550,
+        height: 400,
+        x: 250,
+        y: 120,
+      },
+      resume: {
+        title: "Resume",
+        component: <ContactWindow />,
+        width: 550,
+        height: 400,
+        x: 250,
+        y: 120,
+        icon: (
+          <Image
+            src="/win95/text_sheet.ico"
+            alt="Resume"
+            width={16}
+            height={16}
+          />
+        ),
+      },
+    };
+
+    const config = windowConfigs[type as keyof typeof windowConfigs];
+    if (config) {
+      const newWindow: OpenWindow = {
+        id: `${type}-${Date.now()}`,
+        type,
+        isMinimized: false,
+        ...config,
+      };
+
+      setWindows(prev => [...prev, newWindow]);
+      setActiveWindowId(newWindow.id);
+    }
+  };
+
+  const closeWindow = (id: string) => {
+    setWindows(prev => prev.filter(w => w.id !== id));
+    if (activeWindowId === id) {
+      const remainingWindows = windows.filter(w => w.id !== id);
+      setActiveWindowId(
+        remainingWindows.length > 0
+          ? remainingWindows[remainingWindows.length - 1].id
+          : null
+      );
+    }
+  };
+  const updateWindowPosition = (id: string, newX: number, newY: number) => {
+    setWindows(prev =>
+      prev.map(w => (w.id === id ? {...w, x: newX, y: newY} : w))
+    );
+  };
+  const minimizeWindow = (id: string) => {
+    setWindows(prev =>
+      prev.map(w => (w.id === id ? {...w, isMinimized: true} : w))
+    );
+    // After minimizing, set active window to null or the next open window
+    const openWindows = windows.filter(w => w.id !== id && !w.isMinimized);
+    setActiveWindowId(
+      openWindows.length > 0 ? openWindows[openWindows.length - 1].id : null
+    );
+  };
+
+  const focusWindow = (id: string) => {
+    setWindows(prev =>
+      prev.map(w => (w.id === id ? {...w, isMinimized: false} : w))
+    );
+    setActiveWindowId(id);
+  };
+
+  const desktopIcons = [
+    {
+      icon: (
+        <Image
+          src="/win95/user_program.ico"
+          alt="About Me"
+          width={24}
+          height={24}
+        />
+      ),
+      label: "About Me",
+      action: () => openWindow("about"),
+    },
+    {
+      icon: (
+        <Image src="/win95/Keyboard.ico" alt="Works" width={24} height={24} />
+      ),
+      label: "Recent Works",
+      action: () => openWindow("works"),
+    },
+    {
+      icon: (
+        <Image
+          src="/win95/program_folder.ico"
+          alt="Projects"
+          width={24}
+          height={24}
+        />
+      ),
+      label: "Projects",
+      action: () => openWindow("projects"),
+    },
+    {
+      icon: <Image src="/win95/Fax.ico" alt="Contact" width={24} height={24} />,
+      label: "Contact",
+      action: () => openWindow("contact"),
+    },
+    {
+      icon: (
+        <Image
+          src="/win95/my_computer.ico"
+          alt="my Computer"
+          width={24}
+          height={24}
+        />
+      ),
+      label: "My Computer",
+      action: () => alert("My Computer (Demo)"),
+    },
+    {
+      icon: (
+        <Image
+          src="/win95/text_sheet.ico"
+          alt="Resume"
+          width={24}
+          height={24}
+        />
+      ),
+      label: "Resume.pdf",
+      action: () => alert("Resume download (Demo)"),
+    },
+  ];
+
+  return (
+    <div
+      className="min-h-screen bg-teal-600 relative overflow-hidden select-none"
+      style={{
+        backgroundImage: `
+          radial-gradient(circle at 25px 25px, rgba(255,255,255,0.1) 2%, transparent 2%),
+          radial-gradient(circle at 75px 75px, rgba(255,255,255,0.1) 2%, transparent 2%)
+        `,
+        backgroundSize: "100px 100px",
+      }}
+    >
+      {/* Desktop Icons */}
+      <div className="absolute top-4 left-4 grid grid-cols-1 gap-4 z-0">
+        {desktopIcons.map((icon, index) => (
+          <DesktopIcon
+            key={index}
+            icon={icon.icon}
+            label={icon.label}
+            onClick={icon.action}
+          />
+        ))}
+      </div>
+
+      {/* Windows */}
+      {windows
+        .filter(window => !window.isMinimized)
+        .map(window => (
+          <Window
+            key={window.id}
+            title={window.title}
+            x={window.x}
+            y={window.y}
+            width={window.width}
+            height={window.height}
+            isActive={activeWindowId === window.id}
+            onClose={() => closeWindow(window.id)}
+            onMinimize={() => minimizeWindow(window.id)}
+            onFocus={() => focusWindow(window.id)}
+            onDragEnd={(newX, newY) =>
+              updateWindowPosition(window.id, newX, newY)
+            }
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {window.component}
+          </Window>
+        ))}
+
+      {/* Welcome Message */}
+      {windows.length === 0 && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div
+            className="bg-gray-200 border-2 border-gray-400 p-6 shadow-lg text-center"
+            style={{borderStyle: "outset"}}
           >
-            Read our docs
-          </a>
+            <h1 className="text-2xl font-bold mb-2 text-gray-800">
+              Welcome to My Portfolio
+            </h1>
+            <p className="text-sm text-gray-700 mb-4">
+              Double-click desktop icons or use the Start menu to explore my
+              work!
+            </p>
+            <button
+              onClick={() => openWindow("about")}
+              className="px-4 py-2 bg-gray-200 border border-gray-400 text-sm font-bold hover:bg-gray-300"
+              style={{borderStyle: "outset"}}
+            >
+              Get Started
+            </button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      )}
+
+      {/* Taskbar */}
+      <Taskbar
+        openWindows={windows}
+        onOpenWindow={openWindow}
+        activeWindowId={activeWindowId}
+      />
     </div>
   );
 }
