@@ -18,8 +18,14 @@ export interface OpenWindow {
   y: number;
   width: number;
   height: number;
-  isMinimized?: boolean;
   icon?: JSX.Element;
+  isMinimized?: boolean;
+  // NEW: State for maximization
+  isMaximized?: boolean;
+  prevX?: number;
+  prevY?: number;
+  prevWidth?: number;
+  prevHeight?: number;
 }
 
 export default function Home() {
@@ -32,6 +38,57 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
+  const maximizeWindow = (id: string) => {
+    setWindows(prev =>
+      prev.map(w => {
+        if (w.id !== id) return w;
+
+        if (w.isMaximized) {
+          // RESTORE: Set the window back to its previous size and position
+          return {
+            ...w,
+            isMaximized: false,
+            x: w.prevX || w.x,
+            y: w.prevY || w.y,
+            width: w.prevWidth || w.width,
+            height: w.prevHeight || w.height,
+            prevX: undefined,
+            prevY: undefined,
+            prevWidth: undefined,
+            prevHeight: undefined,
+          };
+        } else {
+          // MAXIMIZE: Save current state and set new state to full screen
+          const taskbarHeight = 40; // Assuming your taskbar is 40px high
+          return {
+            ...w,
+            isMaximized: true,
+            prevX: w.x,
+            prevY: w.y,
+            prevWidth: w.width,
+            prevHeight: w.height,
+            x: 0,
+            y: 0,
+            width: window.innerWidth,
+            height: window.innerHeight - taskbarHeight,
+          };
+        }
+      })
+    );
+    setActiveWindowId(id);
+  };
+
+  const updateWindowDimensions = (
+    id: string,
+    newWidth: number,
+    newHeight: number
+  ) => {
+    setWindows(prev =>
+      prev.map(w =>
+        w.id === id ? {...w, width: newWidth, height: newHeight} : w
+      )
+    );
+  };
   const openWindow = (type: string) => {
     const existingWindow = windows.find(w => w.type === type);
     if (existingWindow) {
@@ -260,9 +317,13 @@ export default function Home() {
             isActive={activeWindowId === window.id}
             onClose={() => closeWindow(window.id)}
             onMinimize={() => minimizeWindow(window.id)}
+            onMaximize={() => maximizeWindow(window.id)} // NEW PROP
             onFocus={() => focusWindow(window.id)}
             onDragEnd={(newX, newY) =>
               updateWindowPosition(window.id, newX, newY)
+            }
+            onResizeEnd={(newWidth, newHeight) =>
+              updateWindowDimensions(window.id, newWidth, newHeight)
             }
           >
             {window.component}

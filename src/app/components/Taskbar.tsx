@@ -1,6 +1,7 @@
 import React, {useState} from "react";
 import {User, Folder, Mail, Award, FileText} from "lucide-react";
 import {OpenWindow} from "../page";
+import Image from "next/image";
 
 interface TaskbarProps {
   openWindows: OpenWindow[];
@@ -79,10 +80,16 @@ export function Taskbar({
 
       <div className="fixed bottom-0 left-0 right-0 h-8 bg-gray-300 border-t-2 border-gray-400 flex items-center px-1 z-40">
         <button
-          className="h-6 px-3 bg-gray-200 border border-gray-400 text-xs font-bold flex items-center hover:bg-gray-300"
+          className="h-6 px-3 bg-gray-200 border border-gray-400 text-xs font-bold flex items-center hover:bg-gray-300 gap-1"
           style={{borderStyle: showStartMenu ? "inset" : "outset"}}
           onClick={() => setShowStartMenu(!showStartMenu)}
         >
+          <Image
+            src="/win95/windows.ico"
+            width={18}
+            height={18}
+            alt="windows"
+          />{" "}
           Start
         </button>
 
