@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import {User, Folder, Mail, Award, FileText} from "lucide-react";
-import {OpenWindow} from "../page";
+import {OpenWindow} from "../(app)/page";
 import Image from "next/image";
 
 interface TaskbarProps {
@@ -13,7 +13,7 @@ export function Taskbar({
   openWindows,
   onOpenWindow,
   activeWindowId,
-}: TaskbarProps) {
+}: Readonly<TaskbarProps>) {
   const [showStartMenu, setShowStartMenu] = useState(false);
 
   const menuItems = [

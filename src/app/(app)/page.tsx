@@ -1,13 +1,13 @@
 "use client";
 import Image from "next/image";
-import {Window} from "./components/Window";
+import {Window} from "../components/Window";
 import {JSX, useEffect, useState} from "react";
-import {AboutWindow} from "./components/AboutWindow";
-import {SkillsWindow} from "./components/SkillsWindow";
-import {ProjectsWindow} from "./components/ProjectsWindow";
-import {ContactWindow} from "./components/ContactWindow";
-import {Taskbar} from "./components/Taskbar";
-import {DesktopIcon} from "./components/DesktopIcon";
+import {AboutWindow} from "../components/AboutWindow";
+import {SkillsWindow} from "../components/SkillsWindow";
+import {ProjectsWindow} from "../components/ProjectsWindow";
+import {ContactWindow} from "../components/ContactWindow";
+import {Taskbar} from "../components/Taskbar";
+import {DesktopIcon} from "../components/DesktopIcon";
 
 export interface OpenWindow {
   id: string;
