@@ -1,11 +1,11 @@
 import React, {useState} from "react";
-import {User, Folder, Mail, Award, FileText} from "lucide-react";
-import {OpenWindow} from "../(app)/page";
+import {User, Folder, Mail, FileText} from "lucide-react";
 import Image from "next/image";
+import {OpenWindow, WindowType} from "@/app/[locale]/(app)/page";
 
 interface TaskbarProps {
   openWindows: OpenWindow[];
-  onOpenWindow: (windowType: string) => void;
+  onOpenWindow: (windowType: WindowType) => void;
   activeWindowId?: string | null;
 }
 
@@ -21,11 +21,6 @@ export function Taskbar({
       icon: <User size={16} />,
       label: "About Me",
       action: () => onOpenWindow("about"),
-    },
-    {
-      icon: <Award size={16} />,
-      label: "Skills",
-      action: () => onOpenWindow("skills"),
     },
     {
       icon: <Folder size={16} />,

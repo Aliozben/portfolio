@@ -1,17 +1,80 @@
 "use client";
 import Image from "next/image";
-import {Window} from "../components/Window";
+import {Window} from "@/components/Window";
 import {JSX, useEffect, useState} from "react";
-import {AboutWindow} from "../components/AboutWindow";
-import {SkillsWindow} from "../components/SkillsWindow";
-import {ProjectsWindow} from "../components/ProjectsWindow";
-import {ContactWindow} from "../components/ContactWindow";
-import {Taskbar} from "../components/Taskbar";
-import {DesktopIcon} from "../components/DesktopIcon";
+import {AboutWindow} from "@/components/AboutWindow";
+import {WorkWindow} from "@/components/WorkWindow";
+import {ProjectsWindow} from "@/components/ProjectsWindow";
+import {ContactWindow} from "@/components/ContactWindow";
+import {Taskbar} from "@/components/Taskbar";
+import {DesktopIcon} from "@/components/DesktopIcon";
+
+const windowConfigs = {
+  about: {
+    title: "About Me",
+    component: <AboutWindow />,
+    width: 500,
+    height: 400,
+    x: 150,
+    y: 100,
+    icon: (
+      <Image
+        src="/win95/user_program.ico"
+        alt="About Me"
+        width={16}
+        height={16}
+      />
+    ),
+  },
+  work: {
+    title: "Work Experience",
+    component: <WorkWindow />,
+    width: 600,
+    height: 450,
+    x: 200,
+    y: 80,
+  },
+  projects: {
+    title: "Recent Projects",
+    component: <ProjectsWindow />,
+    width: 700,
+    height: 500,
+    x: 100,
+    y: 60,
+    icon: (
+      <Image
+        src="/win95/program_folder.ico"
+        alt="Projects"
+        width={16}
+        height={16}
+      />
+    ),
+  },
+  contact: {
+    title: "Contact Information",
+    component: <ContactWindow />,
+    width: 550,
+    height: 400,
+    x: 250,
+    y: 120,
+  },
+  resume: {
+    title: "Resume",
+    component: <ContactWindow />,
+    width: 550,
+    height: 400,
+    x: 250,
+    y: 120,
+    icon: (
+      <Image src="/win95/text_sheet.ico" alt="Resume" width={16} height={16} />
+    ),
+  },
+};
+export type WindowType = keyof typeof windowConfigs;
 
 export interface OpenWindow {
   id: string;
-  type: string;
+  type: WindowType;
   title: string;
   component: React.ReactNode;
   x: number;
@@ -89,10 +152,10 @@ export default function Home() {
       )
     );
   };
-  const openWindow = (type: string) => {
+
+  const openWindow = (type: keyof typeof windowConfigs) => {
     const existingWindow = windows.find(w => w.type === type);
     if (existingWindow) {
-      // If a window of this type already exists, restore it and bring it to focus
       setWindows(prev =>
         prev.map(w =>
           w.id === existingWindow.id ? {...w, isMinimized: false} : w
@@ -101,73 +164,6 @@ export default function Home() {
       setActiveWindowId(existingWindow.id);
       return;
     }
-
-    const windowConfigs = {
-      about: {
-        title: "About Me",
-        component: <AboutWindow />,
-        width: 500,
-        height: 400,
-        x: 150,
-        y: 100,
-        icon: (
-          <Image
-            src="/win95/user_program.ico"
-            alt="About Me"
-            width={16}
-            height={16}
-          />
-        ),
-      },
-      work: {
-        title: "Skills & Technologies",
-        component: <SkillsWindow />,
-        width: 600,
-        height: 450,
-        x: 200,
-        y: 80,
-      },
-      projects: {
-        title: "Featured Projects",
-        component: <ProjectsWindow />,
-        width: 700,
-        height: 500,
-        x: 100,
-        y: 60,
-        icon: (
-          <Image
-            src="/win95/program_folder.ico"
-            alt="Projects"
-            width={16}
-            height={16}
-          />
-        ),
-      },
-      contact: {
-        title: "Contact Information",
-        component: <ContactWindow />,
-        width: 550,
-        height: 400,
-        x: 250,
-        y: 120,
-      },
-      resume: {
-        title: "Resume",
-        component: <ContactWindow />,
-        width: 550,
-        height: 400,
-        x: 250,
-        y: 120,
-        icon: (
-          <Image
-            src="/win95/text_sheet.ico"
-            alt="Resume"
-            width={16}
-            height={16}
-          />
-        ),
-      },
-    };
 
     const config = windowConfigs[type as keyof typeof windowConfigs];
     if (config) {
@@ -234,19 +230,19 @@ export default function Home() {
       icon: (
         <Image src="/win95/Keyboard.ico" alt="Works" width={24} height={24} />
       ),
-      label: "Recent Works",
-      action: () => openWindow("works"),
+      label: "Experience",
+      action: () => openWindow("work"),
     },
     {
       icon: (
         <Image
           src="/win95/program_folder.ico"
-          alt="Projects"
+          alt="Recent Projects"
           width={24}
           height={24}
         />
       ),
-      label: "Projects",
+      label: "Recent Projects",
       action: () => openWindow("projects"),
     },
     {

@@ -1,22 +1,14 @@
 import {CollectionConfig} from "payload";
 
-const Projects: CollectionConfig = {
-  // Yönetici panelinde ve API'de kullanılacak benzersiz ad
+export const Projects: CollectionConfig = {
   slug: "projects",
-
-  // Yönetici panelinde koleksiyon için görüntülenecek ayarlar
   admin: {
-    useAsTitle: "title", // Admin listesinde başlık olarak 'title' alanını kullan
-    defaultColumns: ["title", "websiteURL", "icon", "updatedAt"], // Varsayılan sütunlar
+    useAsTitle: "title",
+    defaultColumns: ["title", "websiteURL", "icon", "updatedAt"],
   },
-
-  // Erişim Kontrolü: Bu koleksiyonda kimlerin ne yapabileceğini belirler
   access: {
-    // Okuma izni: Tüm kullanıcılar (giriş yapmamış olanlar dahil) okuyabilir.
     read: () => true,
   },
-
-  // KOLEKSİYON ALANLARI
   fields: [
     {
       name: "title",
@@ -51,20 +43,20 @@ const Projects: CollectionConfig = {
       },
     },
     {
-      // --- İKON ALANI GÜNCELLEMESİ BAŞLANGICI ---
+      name: "techStack",
+      type: "array",
+      fields: [{name: "tech", type: "text"}],
+    },
+    {
       name: "icon",
       label: "Proje İkonu Görseli",
-      type: "relationship", // Görseli bağlamak için 'relationship' kullanın
-      relationTo: "media", // Bağlanacağı koleksiyonun 'slug' adını belirtin
-      hasMany: false, // Her projenin sadece bir ikon görseli olabilir
+      type: "relationship",
+      relationTo: "media",
+      hasMany: false,
       required: true,
-      // İlişki alanını daha görsel yapmak için admin ayarı
       admin: {
         description: "İkon olarak kullanmak istediğiniz görseli seçin.",
       },
-      // --- İKON ALANI GÜNCELLEMESİ SONU ---
     },
   ],
 };
-
-export default Projects;
