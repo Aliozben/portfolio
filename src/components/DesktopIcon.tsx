@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface DesktopIconProps {
   icon: React.ReactNode;
@@ -6,9 +6,13 @@ interface DesktopIconProps {
   onClick: () => void;
 }
 
-export function DesktopIcon({ icon, label, onClick }: DesktopIconProps) {
+export function DesktopIcon({
+  icon,
+  label,
+  onClick,
+}: Readonly<DesktopIconProps>) {
   return (
-    <div
+    <button
       className="flex flex-col items-center w-16 h-20 p-1 cursor-pointer select-none hover:bg-blue-600 hover:bg-opacity-30 group"
       onDoubleClick={onClick}
     >
@@ -18,6 +22,6 @@ export function DesktopIcon({ icon, label, onClick }: DesktopIconProps) {
       <span className="text-xs text-center text-white font-bold leading-tight group-hover:bg-blue-600 px-1">
         {label}
       </span>
-    </div>
+    </button>
   );
 }

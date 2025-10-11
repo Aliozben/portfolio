@@ -1,8 +1,6 @@
 import {ExternalLink, Github} from "lucide-react";
-import {getPayload} from "payload";
-import config from "@payload-config";
 import Link from "next/link";
-import {getProjects} from "@/app/actions/getProjects";
+import {getProjects} from "@/actions/getProjects";
 import {useEffect, useState} from "react";
 import {Project} from "@/payload-types";
 import Image from "next/image";

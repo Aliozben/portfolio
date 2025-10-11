@@ -8,10 +8,11 @@ import {ProjectsWindow} from "@/components/ProjectsWindow";
 import {ContactWindow} from "@/components/ContactWindow";
 import {Taskbar} from "@/components/Taskbar";
 import {DesktopIcon} from "@/components/DesktopIcon";
+import {useTranslations} from "next-intl";
 
 const windowConfigs = {
   about: {
-    title: "About Me",
+    title: "aboutMe",
     component: <AboutWindow />,
     width: 500,
     height: 400,
@@ -27,7 +28,7 @@ const windowConfigs = {
     ),
   },
   work: {
-    title: "Work Experience",
+    title: "workExperience",
     component: <WorkWindow />,
     width: 600,
     height: 450,
@@ -35,7 +36,7 @@ const windowConfigs = {
     y: 80,
   },
   projects: {
-    title: "Recent Projects",
+    title: "projects",
     component: <ProjectsWindow />,
     width: 700,
     height: 500,
@@ -51,7 +52,7 @@ const windowConfigs = {
     ),
   },
   contact: {
-    title: "Contact Information",
+    title: "contact",
     component: <ContactWindow />,
     width: 550,
     height: 400,
@@ -59,7 +60,7 @@ const windowConfigs = {
     y: 120,
   },
   resume: {
-    title: "Resume",
+    title: "resume",
     component: <ContactWindow />,
     width: 550,
     height: 400,
@@ -93,6 +94,7 @@ export interface OpenWindow {
 
 export default function Home() {
   const [windows, setWindows] = useState<OpenWindow[]>([]);
+  const t = useTranslations("desktop");
   const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
   const [time, setTime] = useState(new Date());
 
@@ -223,14 +225,14 @@ export default function Home() {
           height={24}
         />
       ),
-      label: "About Me",
+      label: t("aboutMe"),
       action: () => openWindow("about"),
     },
     {
       icon: (
         <Image src="/win95/Keyboard.ico" alt="Works" width={24} height={24} />
       ),
-      label: "Experience",
+      label: t("workExperience"),
       action: () => openWindow("work"),
     },
     {
@@ -242,12 +244,12 @@ export default function Home() {
           height={24}
         />
       ),
-      label: "Recent Projects",
+      label: t("projects"),
       action: () => openWindow("projects"),
     },
     {
       icon: <Image src="/win95/Fax.ico" alt="Contact" width={24} height={24} />,
-      label: "Contact",
+      label: t("contact"),
       action: () => openWindow("contact"),
     },
     {
@@ -271,7 +273,7 @@ export default function Home() {
           height={24}
         />
       ),
-      label: "Resume.pdf",
+      label: t("resume"),
       action: () => alert("Resume download (Demo)"),
     },
   ];
