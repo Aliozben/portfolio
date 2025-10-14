@@ -10,5 +10,14 @@
     "popupTitle": "Welcome to My Portfolio",
     "popupMessage": "T  Double-click desktop icons or use the Start menu to explore my work!",
     "start": "Start"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "contactInfo": "Contact Info",
+    "remote": "Remote / Worlwide",
+    "socialLinks": "Social Links",
+    "sendMessage": "Send Message",
+    "name": "Name",
+    "message": "Message"
   }
 }

@@ -10,14 +10,16 @@ import React, {
   useCallback,
   ReactNode,
 } from "react";
-import {Project, Work} from "@/payload-types";
+import {AboutContact, Project, Work} from "@/payload-types";
 import {getProjects} from "@/actions/getProjects";
 import {getWorkExperience} from "@/actions/getWorkEx";
 import {TypedLocale} from "payload";
+import {getAboutContact} from "@/actions/getAboutContact";
 
 interface CMSData {
   projects: Project[];
   works: Work[];
+  aboutContact: AboutContact | null;
 }
 
 interface CMSDataContextValue {
@@ -29,7 +31,7 @@ interface CMSDataContextValue {
 }
 
 const initialContextValue: CMSDataContextValue = {
-  data: {projects: [], works: []},
+  data: {projects: [], works: [], aboutContact: null},
   isLoading: {},
   refetchProjects: async () => {},
   refetchWorks: async () => {},
@@ -56,7 +58,11 @@ export function CMSDataProvider({
       key: K,
       fetcher: (locale: TypedLocale) => Promise<CMSData[K]>
     ) => {
-      if (data[key]?.length) return;
+      const current = data[key];
+      const hasData =
+        (Array.isArray(current) && current.length > 0) ||
+        (current && !Array.isArray(current));
+      if (hasData) return;
       if (isLoading[key as string]) return;
 
       setIsLoading(prev => ({...prev, [key]: true}));
@@ -80,10 +86,15 @@ export function CMSDataProvider({
     () => fetchData("works", getWorkExperience),
     [fetchData]
   );
+  const refetchAboutContact = useCallback(
+    () => fetchData("aboutContact", getAboutContact),
+    [fetchData]
+  );
 
   useEffect(() => {
     refetchProjects();
     refetchWorks();
+    refetchAboutContact();
   }, [locale]);
 
   const value = useMemo(
@@ -92,8 +103,9 @@ export function CMSDataProvider({
       isLoading,
       refetchProjects,
       refetchWorks,
+      refetchAboutContact,
     }),
-    [data, isLoading, refetchProjects, refetchWorks]
+    [data, isLoading, refetchProjects, refetchWorks, refetchAboutContact]
   );
 
   return (

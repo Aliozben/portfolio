@@ -10,5 +10,14 @@
     "popupTitle": "Portföyüme Hoş Geldiniz",
     "popupMessage": "Çift tıklayarak masaüstü simgelerini veya başlat menüsünü kullanarak çalışmalarımı keşfedin!",
     "start": "Başlat"
+  },
+  "contact": {
+    "title": "İletişime Geçin",
+    "contactInfo": "İletişim Bilgileri",
+    "remote": "Remote",
+    "socialLinks": "Sosyal Bağlantılar",
+    "sendMessage": "Mesaj Gönder",
+    "name": "İsim",
+    "message": "Mesaj"
   }
 }
