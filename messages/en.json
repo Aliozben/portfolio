@@ -6,6 +6,9 @@
     "aboutMe": "About Me",
     "resume": "resume.pdf",
     "en": "en",
-    "tr": "tr"
+    "tr": "tr",
+    "popupTitle": "Welcome to My Portfolio",
+    "popupMessage": "T  Double-click desktop icons or use the Start menu to explore my work!",
+    "start": "Start"
   }
 }

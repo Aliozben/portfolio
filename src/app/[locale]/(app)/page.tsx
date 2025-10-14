@@ -8,11 +8,12 @@ import {ProjectsWindow} from "@/components/ProjectsWindow";
 import {ContactWindow} from "@/components/ContactWindow";
 import {Taskbar} from "@/components/Taskbar";
 import {DesktopIcon} from "@/components/DesktopIcon";
-import {useTranslations} from "next-intl";
+import {useLocale, useTranslations} from "next-intl";
+import {useRouter} from "@/i18n/routing";
 
 const windowConfigs = {
   about: {
-    title: "aboutMe",
+    title: "About Me",
     component: <AboutWindow />,
     width: 500,
     height: 400,
@@ -28,7 +29,7 @@ const windowConfigs = {
     ),
   },
   work: {
-    title: "workExperience",
+    title: "Work Experience",
     component: <WorkWindow />,
     width: 600,
     height: 450,
@@ -36,7 +37,7 @@ const windowConfigs = {
     y: 80,
   },
   projects: {
-    title: "projects",
+    title: "Projects",
     component: <ProjectsWindow />,
     width: 700,
     height: 500,
@@ -52,7 +53,7 @@ const windowConfigs = {
     ),
   },
   contact: {
-    title: "contact",
+    title: "Contact",
     component: <ContactWindow />,
     width: 550,
     height: 400,
@@ -60,7 +61,7 @@ const windowConfigs = {
     y: 120,
   },
   resume: {
-    title: "resume",
+    title: "Resume",
     component: <ContactWindow />,
     width: 550,
     height: 400,
@@ -93,10 +94,13 @@ export interface OpenWindow {
 }
 
 export default function Home() {
+  const router = useRouter();
+  const locale = useLocale();
   const [windows, setWindows] = useState<OpenWindow[]>([]);
   const t = useTranslations("desktop");
   const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
   const [time, setTime] = useState(new Date());
+  const [welcomeVisible, setWelcomeVisible] = useState(true);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
@@ -276,6 +280,13 @@ export default function Home() {
       label: t("resume"),
       action: () => alert("Resume download (Demo)"),
     },
+    {
+      icon: (
+        <Image src="/win95/Globe.ico" alt="Language" width={24} height={24} />
+      ),
+      label: locale === "en" ? "Türkçe" : "English",
+      action: () => router.replace("", {locale: locale === "en" ? "tr" : "en"}),
+    },
   ];
 
   return (
@@ -329,25 +340,22 @@ export default function Home() {
         ))}
 
       {/* Welcome Message */}
-      {windows.length === 0 && (
+      {welcomeVisible && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             className="bg-gray-200 border-2 border-gray-400 p-6 shadow-lg text-center"
             style={{borderStyle: "outset"}}
           >
             <h1 className="text-2xl font-bold mb-2 text-gray-800">
-              Welcome to My Portfolio
+              {t("popupTitle")}
             </h1>
-            <p className="text-sm text-gray-700 mb-4">
-              Double-click desktop icons or use the Start menu to explore my
-              work!
-            </p>
+            <p className="text-sm text-gray-700 mb-4">{t("popupMessage")}</p>
             <button
-              onClick={() => openWindow("about")}
+              onClick={() => setWelcomeVisible(false)}
               className="px-4 py-2 bg-gray-200 border border-gray-400 text-sm font-bold hover:bg-gray-300"
               style={{borderStyle: "outset"}}
             >
-              Get Started
+              {t("start")}
             </button>
           </div>
         </div>

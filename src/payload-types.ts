@@ -88,8 +88,12 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'about-contact': AboutContact;
+  };
+  globalsSelect: {
+    'about-contact': AboutContactSelect<false> | AboutContactSelect<true>;
+  };
   locale: 'en' | 'tr';
   user: User & {
     collection: 'users';
@@ -379,6 +383,49 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-contact".
+ */
+export interface AboutContact {
+  id: number;
+  /**
+   * Bu alan, "Hakkımda" penceresinde gösterilecek tekil, zengin metindir.
+   */
+  aboutMe: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  email: string;
+  linkedin: string;
+  github: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-contact_select".
+ */
+export interface AboutContactSelect<T extends boolean = true> {
+  aboutMe?: T;
+  email?: T;
+  linkedin?: T;
+  github?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

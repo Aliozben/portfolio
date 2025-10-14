@@ -6,6 +6,9 @@
     "aboutMe": "Hakkımda",
     "resume": "resume.pdf",
     "en": "en",
-    "tr": "tr"
+    "tr": "tr",
+    "popupTitle": "Portföyüme Hoş Geldiniz",
+    "popupMessage": "Çift tıklayarak masaüstü simgelerini veya başlat menüsünü kullanarak çalışmalarımı keşfedin!",
+    "start": "Başlat"
   }
 }
