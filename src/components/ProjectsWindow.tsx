@@ -10,7 +10,7 @@ export function ProjectsWindow() {
   return (
     <div className="p-4 font-mono">
       <div className="grid grid-cols-1  gap-4 max-h-96 overflow-y-auto">
-        {isLoading ? (
+        {isLoading.projects ? (
           <Loading />
         ) : (
           projects?.map(project => (

@@ -1,21 +1,8 @@
-import {getWorkExperience} from "@/actions/getWorkEx";
 import {useCMSData} from "@/context/CMSDataContext";
-import {Work} from "@/payload-types";
-import {useLocale} from "next-intl";
-import {useEffect, useState} from "react";
 
 export function WorkWindow() {
-  // const locale = useLocale();
-  // const [works, setWorks] = useState<Work[]>([]);
   const {data} = useCMSData();
   console.log(data);
-  // useEffect(() => {
-  //   const fetchWork = async () => {
-  //     const data = await getWorkExperience(locale);
-  //     setWorks(data);
-  //   };
-  //   fetchWork();
-  // }, []);
   return (
     <div className="p-4 font-mono">
       <div className="grid grid-cols-1 gap-4">

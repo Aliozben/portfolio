@@ -19,5 +19,8 @@
     "sendMessage": "Mesaj Gönder",
     "name": "İsim",
     "message": "Mesaj"
+  },
+  "aboutMe": {
+    "title": "Hakkımda"
   }
 }

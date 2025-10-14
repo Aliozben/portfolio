@@ -19,5 +19,8 @@
     "sendMessage": "Send Message",
     "name": "Name",
     "message": "Message"
+  },
+  "aboutMe": {
+    "title": "About Me"
   }
 }
