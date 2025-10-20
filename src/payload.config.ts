@@ -12,6 +12,7 @@ import {Media} from "./collections/Media";
 import {Projects} from "./collections/Projects";
 import {Work} from "./collections/Work";
 import {AboutContact} from "./collections/AboutContact";
+import {postgresAdapter} from "@payloadcms/db-postgres";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -38,10 +39,9 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.TURSO_URL || "",
-      authToken: process.env.TURSO_TOKEN || "",
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URL!,
     },
   }),
   sharp,
